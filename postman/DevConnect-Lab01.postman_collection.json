@@ -1,0 +1,307 @@
+{
+  "info": {
+    "name": "DevConnect Lab 01",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Developers",
+      "item": [
+        {
+          "name": "Create developer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/developers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha@example.com\",\n  \"phoneNumber\": \"9000000001\",\n  \"bio\": \"Backend dev\",\n  \"city\": \"Bengaluru\",\n  \"skills\": [\n    \"Java\",\n    \"Spring Boot\"\n  ],\n  \"linkedInUrl\": \"https://linkedin.com/in/asha\",\n  \"githubUrl\": \"https://github.com/asha\",\n  \"yearsOfExperience\": 3.5\n}"
+            }
+          }
+        },
+        {
+          "name": "Create developer 2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/developers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ravi Kumar\",\n  \"email\": \"ravi@example.com\",\n  \"phoneNumber\": \"9000000002\",\n  \"bio\": \"Frontend dev\",\n  \"city\": \"Mysuru\",\n  \"skills\": [\n    \"React\"\n  ],\n  \"yearsOfExperience\": 2.0\n}"
+            }
+          }
+        },
+        {
+          "name": "Create duplicate (expect 409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/developers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha@example.com\",\n  \"phoneNumber\": \"9000000001\",\n  \"bio\": \"Backend dev\",\n  \"city\": \"Bengaluru\",\n  \"skills\": [\n    \"Java\",\n    \"Spring Boot\"\n  ],\n  \"linkedInUrl\": \"https://linkedin.com/in/asha\",\n  \"githubUrl\": \"https://github.com/asha\",\n  \"yearsOfExperience\": 3.5\n}"
+            }
+          }
+        },
+        {
+          "name": "List developers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/developers"
+          }
+        },
+        {
+          "name": "Get developer 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/developers/1"
+          }
+        },
+        {
+          "name": "Get unknown developer (expect 404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/developers/9999"
+          }
+        },
+        {
+          "name": "Full update (PUT) developer 1",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/developers/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha@example.com\",\n  \"phoneNumber\": \"9000000001\",\n  \"bio\": \"Backend dev, now senior\",\n  \"city\": \"Pune\",\n  \"skills\": [\n    \"Java\",\n    \"PostgreSQL\"\n  ],\n  \"linkedInUrl\": \"https://linkedin.com/in/asha\",\n  \"githubUrl\": \"https://github.com/asha\",\n  \"yearsOfExperience\": 3.5\n}"
+            }
+          }
+        },
+        {
+          "name": "Partial update (PATCH) developer 1",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/developers/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"city\": \"Hyderabad\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH email to another developer's (expect 409)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/developers/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ravi@example.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Search skill: java (match)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/developers/search?skill=java"
+          }
+        },
+        {
+          "name": "Search skill: cobol (no match, expect 204)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/developers/search?skill=cobol"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "Create project",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/projects",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"DevConnect API\",\n  \"description\": \"Backend for DevConnect\",\n  \"status\": \"OPEN\",\n  \"ownerId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Create duplicate title for same owner (expect 409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/projects",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"DevConnect API\",\n  \"description\": \"Again\",\n  \"ownerId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Create project with unknown owner (expect 404)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/projects",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Ghost\",\n  \"description\": \"No owner\",\n  \"ownerId\": 9999\n}"
+            }
+          }
+        },
+        {
+          "name": "List projects",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/projects"
+          }
+        },
+        {
+          "name": "Get project 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/projects/1"
+          }
+        },
+        {
+          "name": "Get unknown project (expect 404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/projects/9999"
+          }
+        },
+        {
+          "name": "Full update (PUT) project 1",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/projects/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"DevConnect API v2\",\n  \"description\": \"Reworked backend\",\n  \"status\": \"IN_PROGRESS\",\n  \"ownerId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Partial update (PATCH) project 1",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/projects/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"COMPLETED\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Search projects by skill: java (match)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/projects/search?skill=java"
+          }
+        },
+        {
+          "name": "Search projects by skill: cobol (expect 204)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/projects/search?skill=cobol"
+          }
+        },
+        {
+          "name": "Projects by developer 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/projects/developer/1"
+          }
+        },
+        {
+          "name": "Projects by unknown developer (expect 404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/projects/developer/9999"
+          }
+        }
+      ]
+    }
+  ]
+}
