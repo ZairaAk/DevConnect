@@ -146,14 +146,9 @@ public class Developer {
         return skills;
     }
 
-    // Is this method safe?
+    // Replaces the whole skill list (the old version appended, so a PUT would never remove skills).
     public void setSkills(List<Skill> skills) {
-        if (this.skills == null) {
-            this.skills = new ArrayList<>();
-        }
-
-        this.skills.addAll(skills);
-
+        this.skills = skills == null ? new ArrayList<>() : new ArrayList<>(skills);
     }
 
     public void addSkill(Skill skill) {
