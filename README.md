@@ -61,7 +61,7 @@ IDs and timestamps are always server-controlled.
 
 ## Project structure
 
-`controller` (HTTP only) -> `service` / `service.Impl` (logic, mapping) -> `repository` (JPA). `dto` holds request/response records, `mapper` holds entity-to-DTO conversion, `exception` holds 400/404/409 exceptions.
+`controller` (HTTP only) -> `service` / `service.Impl` (logic, mapping) -> `repository` (JPA). `dto.developer` and `dto.project` hold the request/response records (`Create...RequestDTO`, `Update...RequestDTO`, `Patch...RequestDTO`, `...ResponseDTO`), `mapper` holds entity-to-DTO conversion, `exception` holds 400/404/409 exceptions.
 
 ## Testing
 
