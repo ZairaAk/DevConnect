@@ -1,10 +1,10 @@
-package com.devconnect.DevConnect.dto;
+package com.devconnect.DevConnect.dto.developer;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
 /** Developer as returned by the API. Skills are returned as names, projects are not nested. */
-public record DeveloperResponse(
+public record DeveloperResponseDTO(
         Long id,
         String name,
         String email,

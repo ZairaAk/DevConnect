@@ -1,4 +1,4 @@
-package com.devconnect.DevConnect.dto;
+package com.devconnect.DevConnect.dto.developer;
 
 import java.util.List;
 
@@ -7,7 +7,7 @@ import java.util.List;
  * name, email, phoneNumber and bio are required. skills is a list of skill names.
  * id, createdAt and updatedAt are server-controlled and not accepted.
  */
-public record DeveloperCreateRequest(
+public record CreateDeveloperRequestDTO(
         String name,
         String email,
         String phoneNumber,

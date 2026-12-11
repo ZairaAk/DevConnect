@@ -1,9 +1,9 @@
 package com.devconnect.DevConnect.service.Impl;
 
-import com.devconnect.DevConnect.dto.DeveloperCreateRequest;
-import com.devconnect.DevConnect.dto.DeveloperPatchRequest;
-import com.devconnect.DevConnect.dto.DeveloperResponse;
-import com.devconnect.DevConnect.dto.DeveloperUpdateRequest;
+import com.devconnect.DevConnect.dto.developer.CreateDeveloperRequestDTO;
+import com.devconnect.DevConnect.dto.developer.PatchDeveloperRequestDTO;
+import com.devconnect.DevConnect.dto.developer.DeveloperResponseDTO;
+import com.devconnect.DevConnect.dto.developer.UpdateDeveloperRequestDTO;
 import com.devconnect.DevConnect.exception.BadRequestException;
 import com.devconnect.DevConnect.exception.DuplicateResourceException;
 import com.devconnect.DevConnect.exception.ResourceNotFoundException;
@@ -42,19 +42,19 @@ public class DeveloperServiceImpl implements DeveloperService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<DeveloperResponse> getAllDevelopers() {
+    public List<DeveloperResponseDTO> getAllDevelopers() {
         return developerMapper.toResponseList(developerRepository.findAll());
     }
 
     @Override
     @Transactional(readOnly = true)
-    public DeveloperResponse getDeveloperByID(Long developerId) {
+    public DeveloperResponseDTO getDeveloperByID(Long developerId) {
         return developerMapper.toResponse(findOrThrow(developerId));
     }
 
     @Override
     @Transactional(readOnly = true)
-    public List<DeveloperResponse> getDevelopersBySkill(String skill) {
+    public List<DeveloperResponseDTO> getDevelopersBySkill(String skill) {
         if (isBlank(skill)) {
             throw new BadRequestException("skill is required");
         }
@@ -62,7 +62,7 @@ public class DeveloperServiceImpl implements DeveloperService {
     }
 
     @Override
-    public DeveloperResponse addDeveloper(DeveloperCreateRequest request) {
+    public DeveloperResponseDTO addDeveloper(CreateDeveloperRequestDTO request) {
         requireText(request.name(), "name");
         requireText(request.email(), "email");
         requireText(request.phoneNumber(), "phoneNumber");
@@ -86,7 +86,7 @@ public class DeveloperServiceImpl implements DeveloperService {
     }
 
     @Override
-    public DeveloperResponse replaceDeveloper(Long developerId, DeveloperUpdateRequest request) {
+    public DeveloperResponseDTO replaceDeveloper(Long developerId, UpdateDeveloperRequestDTO request) {
         Developer developer = findOrThrow(developerId);
 
         requireText(request.name(), "name");
@@ -112,7 +112,7 @@ public class DeveloperServiceImpl implements DeveloperService {
     }
 
     @Override
-    public DeveloperResponse updateDeveloper(Long developerId, DeveloperPatchRequest request) {
+    public DeveloperResponseDTO updateDeveloper(Long developerId, PatchDeveloperRequestDTO request) {
         Developer developer = findOrThrow(developerId);
 
         // Only fields that were sent (non-null) are checked and applied.

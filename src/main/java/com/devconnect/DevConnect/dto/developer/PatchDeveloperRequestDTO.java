@@ -1,4 +1,4 @@
-package com.devconnect.DevConnect.dto;
+package com.devconnect.DevConnect.dto.developer;
 
 import java.util.List;
 
@@ -7,7 +7,7 @@ import java.util.List;
  * Every field is optional. A field that is omitted OR sent as an explicit null
  * is left unchanged. If skills is sent (even as []), the skill list is replaced.
  */
-public record DeveloperPatchRequest(
+public record PatchDeveloperRequestDTO(
         String name,
         String email,
         String phoneNumber,

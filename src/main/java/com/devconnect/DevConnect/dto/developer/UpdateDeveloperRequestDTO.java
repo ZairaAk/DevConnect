@@ -1,4 +1,4 @@
-package com.devconnect.DevConnect.dto;
+package com.devconnect.DevConnect.dto.developer;
 
 import java.util.List;
 
@@ -8,7 +8,7 @@ import java.util.List;
  * phoneNumber and bio are required. Optional fields that are omitted or null
  * are cleared (skills becomes empty).
  */
-public record DeveloperUpdateRequest(
+public record UpdateDeveloperRequestDTO(
         String name,
         String email,
         String phoneNumber,

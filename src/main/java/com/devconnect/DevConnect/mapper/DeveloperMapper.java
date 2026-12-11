@@ -1,6 +1,6 @@
 package com.devconnect.DevConnect.mapper;
 
-import com.devconnect.DevConnect.dto.DeveloperResponse;
+import com.devconnect.DevConnect.dto.developer.DeveloperResponseDTO;
 import com.devconnect.DevConnect.model.Developer;
 import com.devconnect.DevConnect.model.Skill;
 import org.springframework.stereotype.Component;
@@ -12,14 +12,14 @@ import java.util.List;
 @Component
 public class DeveloperMapper {
 
-    public DeveloperResponse toResponse(Developer d) {
+    public DeveloperResponseDTO toResponse(Developer d) {
         List<String> skillNames = new ArrayList<>();
         if (d.getSkills() != null) {
             for (Skill s : d.getSkills()) {
                 skillNames.add(s.getName());
             }
         }
-        return new DeveloperResponse(
+        return new DeveloperResponseDTO(
                 d.getDeveloperId(),
                 d.getName(),
                 d.getEmail(),
@@ -35,8 +35,8 @@ public class DeveloperMapper {
         );
     }
 
-    public List<DeveloperResponse> toResponseList(List<Developer> developers) {
-        List<DeveloperResponse> out = new ArrayList<>();
+    public List<DeveloperResponseDTO> toResponseList(List<Developer> developers) {
+        List<DeveloperResponseDTO> out = new ArrayList<>();
         for (Developer d : developers) {
             out.add(toResponse(d));
         }

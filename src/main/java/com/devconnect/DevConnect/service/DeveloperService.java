@@ -1,25 +1,25 @@
 package com.devconnect.DevConnect.service;
 
-import com.devconnect.DevConnect.dto.DeveloperCreateRequest;
-import com.devconnect.DevConnect.dto.DeveloperPatchRequest;
-import com.devconnect.DevConnect.dto.DeveloperResponse;
-import com.devconnect.DevConnect.dto.DeveloperUpdateRequest;
+import com.devconnect.DevConnect.dto.developer.CreateDeveloperRequestDTO;
+import com.devconnect.DevConnect.dto.developer.PatchDeveloperRequestDTO;
+import com.devconnect.DevConnect.dto.developer.DeveloperResponseDTO;
+import com.devconnect.DevConnect.dto.developer.UpdateDeveloperRequestDTO;
 
 import java.util.List;
 
 public interface DeveloperService {
 
-    List<DeveloperResponse> getAllDevelopers();
+    List<DeveloperResponseDTO> getAllDevelopers();
 
     /** @throws com.devconnect.DevConnect.exception.ResourceNotFoundException if the id does not exist */
-    DeveloperResponse getDeveloperByID(Long developerId);
+    DeveloperResponseDTO getDeveloperByID(Long developerId);
 
-    List<DeveloperResponse> getDevelopersBySkill(String skill);
+    List<DeveloperResponseDTO> getDevelopersBySkill(String skill);
 
     /** @throws com.devconnect.DevConnect.exception.DuplicateResourceException on duplicate email/phone/urls */
-    DeveloperResponse addDeveloper(DeveloperCreateRequest request);
+    DeveloperResponseDTO addDeveloper(CreateDeveloperRequestDTO request);
 
-    DeveloperResponse replaceDeveloper(Long developerId, DeveloperUpdateRequest request);
+    DeveloperResponseDTO replaceDeveloper(Long developerId, UpdateDeveloperRequestDTO request);
 
-    DeveloperResponse updateDeveloper(Long developerId, DeveloperPatchRequest request);
+    DeveloperResponseDTO updateDeveloper(Long developerId, PatchDeveloperRequestDTO request);
 }
