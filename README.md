@@ -1,8 +1,8 @@
-# DevConnect, Lab 01 (Group B)
+# DevConnect, Lab 01
 
 Spring Boot REST API for Developers and Projects, with DTOs at the API boundary, service-layer mapping and JPA/PostgreSQL persistence.
 
-Starter: `ayushsharmasst/DevConnectGroupB`. Author: Zaira (Group B).
+Author: Zaira.
 
 ## Setup
 
