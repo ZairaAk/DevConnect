@@ -1,4 +1,4 @@
-package com.devconnect.DevConnect.dto;
+package com.devconnect.DevConnect.dto.project;
 
 import com.devconnect.DevConnect.model.ProjectStatus;
 
@@ -6,7 +6,7 @@ import com.devconnect.DevConnect.model.ProjectStatus;
  * Body of PUT /api/v1/projects/{id} (full update).
  * All four fields are required and replace the stored values.
  */
-public record ProjectUpdateRequest(
+public record UpdateProjectRequestDTO(
         String title,
         String description,
         ProjectStatus status,

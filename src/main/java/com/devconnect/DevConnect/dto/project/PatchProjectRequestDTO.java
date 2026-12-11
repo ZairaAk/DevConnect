@@ -1,4 +1,4 @@
-package com.devconnect.DevConnect.dto;
+package com.devconnect.DevConnect.dto.project;
 
 import com.devconnect.DevConnect.model.ProjectStatus;
 
@@ -7,7 +7,7 @@ import com.devconnect.DevConnect.model.ProjectStatus;
  * Every field is optional. A field that is omitted OR sent as an explicit null
  * is left unchanged.
  */
-public record ProjectPatchRequest(
+public record PatchProjectRequestDTO(
         String title,
         String description,
         ProjectStatus status,

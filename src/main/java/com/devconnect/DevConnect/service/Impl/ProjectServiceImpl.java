@@ -1,9 +1,9 @@
 package com.devconnect.DevConnect.service.Impl;
 
-import com.devconnect.DevConnect.dto.ProjectCreateRequest;
-import com.devconnect.DevConnect.dto.ProjectPatchRequest;
-import com.devconnect.DevConnect.dto.ProjectResponse;
-import com.devconnect.DevConnect.dto.ProjectUpdateRequest;
+import com.devconnect.DevConnect.dto.project.CreateProjectRequestDTO;
+import com.devconnect.DevConnect.dto.project.PatchProjectRequestDTO;
+import com.devconnect.DevConnect.dto.project.ProjectResponseDTO;
+import com.devconnect.DevConnect.dto.project.UpdateProjectRequestDTO;
 import com.devconnect.DevConnect.exception.BadRequestException;
 import com.devconnect.DevConnect.exception.DuplicateResourceException;
 import com.devconnect.DevConnect.exception.ResourceNotFoundException;
@@ -37,19 +37,19 @@ public class ProjectServiceImpl implements ProjectService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<ProjectResponse> getAllProjects() {
+    public List<ProjectResponseDTO> getAllProjects() {
         return projectMapper.toResponseList(projectRepository.findAll());
     }
 
     @Override
     @Transactional(readOnly = true)
-    public ProjectResponse getProjectById(Long projectId) {
+    public ProjectResponseDTO getProjectById(Long projectId) {
         return projectMapper.toResponse(findOrThrow(projectId));
     }
 
     @Override
     @Transactional(readOnly = true)
-    public List<ProjectResponse> getProjectsBySkill(String skill) {
+    public List<ProjectResponseDTO> getProjectsBySkill(String skill) {
         if (skill == null || skill.isBlank()) {
             throw new BadRequestException("skill is required");
         }
@@ -58,7 +58,7 @@ public class ProjectServiceImpl implements ProjectService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<ProjectResponse> getProjectsByDeveloperId(Long developerId) {
+    public List<ProjectResponseDTO> getProjectsByDeveloperId(Long developerId) {
         if (!developerRepository.existsById(developerId)) {
             throw new ResourceNotFoundException("Developer " + developerId + " not found");
         }
@@ -66,7 +66,7 @@ public class ProjectServiceImpl implements ProjectService {
     }
 
     @Override
-    public ProjectResponse addProject(ProjectCreateRequest request) {
+    public ProjectResponseDTO addProject(CreateProjectRequestDTO request) {
         requireText(request.title(), "title");
         requireText(request.description(), "description");
         if (request.ownerId() == null) {
@@ -86,7 +86,7 @@ public class ProjectServiceImpl implements ProjectService {
     }
 
     @Override
-    public ProjectResponse replaceProject(Long projectId, ProjectUpdateRequest request) {
+    public ProjectResponseDTO replaceProject(Long projectId, UpdateProjectRequestDTO request) {
         Project project = findOrThrow(projectId);
 
         requireText(request.title(), "title");
@@ -110,7 +110,7 @@ public class ProjectServiceImpl implements ProjectService {
     }
 
     @Override
-    public ProjectResponse updateProject(Long projectId, ProjectPatchRequest request) {
+    public ProjectResponseDTO updateProject(Long projectId, PatchProjectRequestDTO request) {
         Project project = findOrThrow(projectId);
 
         if (request.title() != null) {

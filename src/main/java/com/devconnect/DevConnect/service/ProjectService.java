@@ -1,28 +1,28 @@
 package com.devconnect.DevConnect.service;
 
-import com.devconnect.DevConnect.dto.ProjectCreateRequest;
-import com.devconnect.DevConnect.dto.ProjectPatchRequest;
-import com.devconnect.DevConnect.dto.ProjectResponse;
-import com.devconnect.DevConnect.dto.ProjectUpdateRequest;
+import com.devconnect.DevConnect.dto.project.CreateProjectRequestDTO;
+import com.devconnect.DevConnect.dto.project.PatchProjectRequestDTO;
+import com.devconnect.DevConnect.dto.project.ProjectResponseDTO;
+import com.devconnect.DevConnect.dto.project.UpdateProjectRequestDTO;
 
 import java.util.List;
 
 public interface ProjectService {
 
-    List<ProjectResponse> getAllProjects();
+    List<ProjectResponseDTO> getAllProjects();
 
     /** @throws com.devconnect.DevConnect.exception.ResourceNotFoundException if the id does not exist */
-    ProjectResponse getProjectById(Long projectId);
+    ProjectResponseDTO getProjectById(Long projectId);
 
     /** Projects whose owner has the given skill. */
-    List<ProjectResponse> getProjectsBySkill(String skill);
+    List<ProjectResponseDTO> getProjectsBySkill(String skill);
 
     /** Projects owned by the given developer. 404 if the developer does not exist. */
-    List<ProjectResponse> getProjectsByDeveloperId(Long developerId);
+    List<ProjectResponseDTO> getProjectsByDeveloperId(Long developerId);
 
-    ProjectResponse addProject(ProjectCreateRequest request);
+    ProjectResponseDTO addProject(CreateProjectRequestDTO request);
 
-    ProjectResponse replaceProject(Long projectId, ProjectUpdateRequest request);
+    ProjectResponseDTO replaceProject(Long projectId, UpdateProjectRequestDTO request);
 
-    ProjectResponse updateProject(Long projectId, ProjectPatchRequest request);
+    ProjectResponseDTO updateProject(Long projectId, PatchProjectRequestDTO request);
 }

@@ -1,6 +1,6 @@
 package com.devconnect.DevConnect.mapper;
 
-import com.devconnect.DevConnect.dto.ProjectResponse;
+import com.devconnect.DevConnect.dto.project.ProjectResponseDTO;
 import com.devconnect.DevConnect.model.Project;
 import org.springframework.stereotype.Component;
 
@@ -11,8 +11,8 @@ import java.util.List;
 @Component
 public class ProjectMapper {
 
-    public ProjectResponse toResponse(Project p) {
-        return new ProjectResponse(
+    public ProjectResponseDTO toResponse(Project p) {
+        return new ProjectResponseDTO(
                 p.getProjectId(),
                 p.getTitle(),
                 p.getDescription(),
@@ -24,8 +24,8 @@ public class ProjectMapper {
         );
     }
 
-    public List<ProjectResponse> toResponseList(List<Project> projects) {
-        List<ProjectResponse> out = new ArrayList<>();
+    public List<ProjectResponseDTO> toResponseList(List<Project> projects) {
+        List<ProjectResponseDTO> out = new ArrayList<>();
         for (Project p : projects) {
             out.add(toResponse(p));
         }
