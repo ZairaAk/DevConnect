@@ -1,8 +1,4 @@
-# DevConnect, Lab 01
-
-Spring Boot REST API for Developers and Projects, with DTOs at the API boundary, service-layer mapping and JPA/PostgreSQL persistence.
-
-Author: Zaira.
+# DevConnect
 
 ## Setup
 
@@ -59,13 +55,9 @@ IDs and timestamps are always server-controlled.
 - Unknown id, or unknown `ownerId`: 404.
 - Skill search for projects uses the `Project.owner` relationship: projects whose owner has the skill. Results use `DISTINCT`, so no duplicates.
 
-## Project structure
-
-`controller` (HTTP only) -> `service` / `service.Impl` (logic, mapping) -> `repository` (JPA). `dto.developer` and `dto.project` hold the request/response records (`Create...RequestDTO`, `Update...RequestDTO`, `Patch...RequestDTO`, `...ResponseDTO`), `mapper` holds entity-to-DTO conversion, `exception` holds 400/404/409 exceptions.
-
 ## Testing
 
-Import `postman/DevConnect-Lab01.postman_collection.json` into Postman (variable `baseUrl` = `http://localhost:8080`) and run the requests in order. Expected status is in each request name where it is not 2xx.
+Import `postman/DevConnect.postman_collection.json` into Postman (variable `baseUrl` = `http://localhost:8080`) and run the requests in order. Expected status is in each request name where it is not 2xx.
 
 Checks to tick after running:
 
@@ -80,5 +72,5 @@ Checks to tick after running:
 
 ## Incomplete work / notes
 
-- Bean Validation, global exception handling, authentication and pagination are out of scope for this lab and not implemented.
-- `ProjectMember` has no endpoints (not required by the lab).
+- Bean Validation, global exception handling, authentication and pagination are not implemented.
+- `ProjectMember` has no endpoints.
