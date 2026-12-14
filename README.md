@@ -1,5 +1,7 @@
 # DevConnect
 
+Group B
+
 ## Setup
 
 1. Install Java 17 and PostgreSQL.
